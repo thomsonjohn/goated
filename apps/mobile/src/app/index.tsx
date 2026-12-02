@@ -4,7 +4,7 @@ import { APP_NAME } from "@goated/shared";
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text>Hello {APP_NAME}. It's working!</Text>
+      <Text>Hello {APP_NAME}. It&apos;s working!</Text>
     </View>
   );
 }
