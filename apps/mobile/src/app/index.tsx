@@ -1,9 +1,10 @@
 import { Text, View, StyleSheet } from "react-native";
+import { APP_NAME } from "@goated/shared";
 
 export default function Index() {
   return (
     <View style={styles.container}>
-      <Text>Hello Goated.</Text>
+      <Text>Hello {APP_NAME}. It's working!</Text>
     </View>
   );
 }
