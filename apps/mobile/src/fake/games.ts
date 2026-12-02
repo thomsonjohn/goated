@@ -1,0 +1,115 @@
+import type { GameDetail } from "@goated/shared";
+
+export const FAKE_GAMES: GameDetail[] = [
+  {
+    id: 119133,
+    name: "Elden Ring",
+    coverImageId: "co4jni",
+    releaseYear: 2022,
+    genres: ["Role-playing (RPG)", "Adventure"],
+    platforms: [
+      "PC",
+      "PlayStation 4",
+      "PlayStation 5",
+      "Xbox One",
+      "Xbox Series X/S",
+    ],
+    summary:
+      "An open-world action role-playing game developed by FromSoftware.",
+  },
+  {
+    id: 325607,
+    name: "Screamer",
+    coverImageId: "coaafo",
+    releaseYear: 2026,
+    genres: ["Racing", "Arcade"],
+    platforms: ["PC"],
+    summary: "A racing arcade game.",
+  },
+  {
+    id: 366896,
+    name: "Fire Emblem: Fortune's Weave",
+    coverImageId: "coc7ma",
+    releaseYear: 2026,
+    genres: [
+      "Role-playing (RPG)",
+      "Simulator",
+      "Turn-based strategy (TBS)",
+      "Tactical",
+    ],
+    platforms: ["PC"],
+    summary: "A tactical role-playing game.",
+  },
+  {
+    id: 381247,
+    name: "Ace Combat 8: Wings of Theve",
+    coverImageId: "cob0h1",
+    releaseYear: 2026,
+    genres: ["Shooter", "Simulator", "Arcade"],
+    platforms: ["PC"],
+    summary: "A flight combat game.",
+  },
+  {
+    id: 185258,
+    name: "ARC Raiders",
+    coverImageId: "co9rk1",
+    releaseYear: 2025,
+    genres: ["Shooter"],
+    platforms: ["PC"],
+    summary: "A shooter game.",
+  },
+  {
+    id: 133923,
+    name: "Paper Mario: The Origami King",
+    coverImageId: "cob89j",
+    releaseYear: 2020,
+    genres: ["Puzzle", "Role-playing (RPG)", "Adventure"],
+    platforms: ["Nintendo Switch"],
+    summary: "A puzzle role-playing adventure game.",
+  },
+  {
+    id: 119171,
+    name: "Baldur's Gate III",
+    coverImageId: null,
+    releaseYear: 2023,
+    genres: [
+      "Role-playing (RPG)",
+      "Strategy",
+      "Turn-based strategy (TBS)",
+      "Adventure",
+    ],
+    platforms: ["PC"],
+    summary: "A role-playing strategy adventure game.",
+  },
+  {
+    id: 1033,
+    name: "The Legend of Zelda: The Wind Waker",
+    coverImageId: "co3ohz",
+    releaseYear: 2002,
+    genres: ["Puzzle", "Adventure"],
+    platforms: ["Nintendo GameCube"],
+    summary: "A puzzle adventure game.",
+  },
+  {
+    id: 104967,
+    name: "Valheim",
+    coverImageId: "cocygu",
+    releaseYear: 2026,
+    genres: ["Role-playing (RPG)", "Adventure", "Indie"],
+    platforms: ["PC"],
+    summary: "A role-playing adventure indie game.",
+  },
+  {
+    id: 52189,
+    name: "Grand Theft Auto VI",
+    coverImageId: "cocv1v",
+    releaseYear: 2026,
+    genres: ["Shooter", "Racing", "Adventure"],
+    platforms: ["PC"],
+    summary: "A shooter racing adventure game.",
+  },
+];
+
+export function getFakeGame(id: number): GameDetail | undefined {
+  return FAKE_GAMES.find((game) => game.id === id);
+}
