@@ -6,9 +6,10 @@ import { GameCover } from "./GameCover";
 
 type Props = {
   game: GameSummary;
+  children?: React.ReactNode;
 };
 
-export function GameRow({ game }: Props) {
+export function GameRow({ game, children }: Props) {
   const meta = [game.releaseYear, game.genres[0]].filter(Boolean).join(" • ");
 
   return (
@@ -25,6 +26,7 @@ export function GameRow({ game }: Props) {
                 {game.name}
               </Text>
               {meta ? <Text style={styles.meta}>{meta}</Text> : null}
+              {children}
             </View>
           </View>
         )}
