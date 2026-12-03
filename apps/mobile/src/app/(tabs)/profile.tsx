@@ -1,17 +1,142 @@
-import { StyleSheet, Text, View } from "react-native";
+import type { GameStatus } from "@goated/shared";
+import { Image } from "expo-image";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+
+import { GameRow } from "@/components/GameRow";
+import { FAKE_LIBRARY } from "@/fake/library";
+import { FAKE_PROFILE } from "@/fake/profile";
+
+const PROFILE_STATS: { status: GameStatus; label: string }[] = [
+  { status: "playing", label: "Playing" },
+  { status: "completed", label: "Completed" },
+  { status: "want_to_play", label: "Want to play" },
+];
+
+const stats = PROFILE_STATS.map(({ status, label }) => ({
+  status,
+  label,
+  count: FAKE_LIBRARY.filter((entry) => entry.status === status).length,
+}));
+
+const recentlyCompleted = FAKE_LIBRARY.flatMap(
+  ({ status, finishedAt, game }) =>
+    status === "completed" && finishedAt ? [{ game, finishedAt }] : [],
+)
+  .sort((first, second) => second.finishedAt.localeCompare(first.finishedAt))
+  .slice(0, 3);
+
+function getInitials(displayName: string, username: string) {
+  const words = displayName.trim().split(/\s+/);
+  const first = words[0];
+  const last = words.length > 1 ? words.at(-1) : undefined;
+
+  return `${first?.[0] || username.charAt(0)}${last?.[0] ?? ""}`.toUpperCase();
+}
 
 export default function ProfileScreen() {
+  const { displayName, username, avatarUrl, bio, isPublic } = FAKE_PROFILE;
+
   return (
-    <View style={styles.container}>
-      <Text>Profile</Text>
-    </View>
+    <SafeAreaView style={{ flex: 1 }} edges={["top", "left", "right"]}>
+      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+        <View style={styles.profile}>
+          {avatarUrl ? (
+            <Image
+              source={avatarUrl}
+              style={styles.avatar}
+              contentFit="cover"
+            />
+          ) : (
+            <View
+              style={styles.avatar}
+              accessibilityElementsHidden
+              importantForAccessibility="no-hide-descendants"
+            >
+              <Text style={styles.initials}>
+                {getInitials(displayName, username)}
+              </Text>
+            </View>
+          )}
+          <Text accessibilityRole="header" style={styles.displayName}>
+            {displayName}
+          </Text>
+          <Text style={styles.username}>@{username}</Text>
+          {bio ? <Text style={styles.bio}>{bio}</Text> : null}
+          <Text style={styles.visibility}>
+            {isPublic ? "Public" : "Private"}
+          </Text>
+        </View>
+
+        <View style={styles.stats}>
+          {stats.map(({ status, label, count }) => (
+            <View key={status} style={styles.stat}>
+              <Text style={styles.count}>{count}</Text>
+              <Text style={styles.statLabel}>{label}</Text>
+            </View>
+          ))}
+        </View>
+
+        <View>
+          <Text accessibilityRole="header" style={styles.sectionTitle}>
+            Recently completed
+          </Text>
+          {recentlyCompleted.length > 0 ? (
+            recentlyCompleted.map(({ game }) => (
+              <GameRow key={game.id} game={game} />
+            ))
+          ) : (
+            <Text style={styles.empty}>No completed games yet.</Text>
+          )}
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  scroll: { flex: 1, backgroundColor: "#fff" },
+  content: { paddingVertical: 24, gap: 24 },
+  profile: { alignItems: "center", gap: 4, paddingHorizontal: 16 },
+  avatar: {
+    width: 80,
+    height: 80,
+    borderRadius: 40,
+    backgroundColor: "#ede9fe",
     justifyContent: "center",
     alignItems: "center",
+    marginBottom: 8,
   },
+  initials: { fontSize: 28, fontWeight: "700", color: "#5b21b6" },
+  displayName: { fontSize: 24, fontWeight: "700", textAlign: "center" },
+  username: { fontSize: 14, color: "#737373", textAlign: "center" },
+  bio: { marginTop: 4, fontSize: 15, textAlign: "center" },
+  visibility: {
+    marginTop: 4,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 12,
+    backgroundColor: "#f0f0f0",
+    color: "#525252",
+    fontSize: 12,
+  },
+  stats: { flexDirection: "row", gap: 8, paddingHorizontal: 16 },
+  stat: {
+    flex: 1,
+    alignItems: "center",
+    gap: 4,
+    paddingHorizontal: 4,
+    paddingVertical: 12,
+    borderRadius: 8,
+    backgroundColor: "#f5f5f5",
+  },
+  count: { fontSize: 20, fontWeight: "700" },
+  statLabel: { fontSize: 13, color: "#525252", textAlign: "center" },
+  sectionTitle: {
+    paddingHorizontal: 16,
+    marginBottom: 4,
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  empty: { paddingHorizontal: 16, paddingVertical: 12, color: "#737373" },
 });
