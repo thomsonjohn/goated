@@ -1,15 +1,27 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Text, View, StyleSheet, FlatList, TextInput } from "react-native";
-import { APP_NAME } from "@goated/shared";
 
 import { GameRow } from "@/components/GameRow";
 import { FAKE_GAMES } from "@/fake/games";
+import { useTheme } from "@/theme/ThemeProvider";
+import { Colors } from "@/theme/colors";
 
 function Separator() {
-  return <View style={styles.separator} />;
+  const { colors } = useTheme();
+  return (
+    <View
+      style={{
+        height: StyleSheet.hairlineWidth,
+        marginLeft: 84,
+        backgroundColor: colors.border,
+      }}
+    />
+  );
 }
 
 export default function SearchScreen() {
+  const { colors, scheme } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [query, setQuery] = useState("");
 
   const q = query.trim().toLowerCase();
@@ -23,6 +35,8 @@ export default function SearchScreen() {
         value={query}
         onChangeText={setQuery}
         placeholder="Search games"
+        placeholderTextColor={colors.textMuted}
+        keyboardAppearance={scheme}
         autoCapitalize="none"
         autoCorrect={false}
         clearButtonMode="while-editing"
@@ -44,16 +58,18 @@ export default function SearchScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
-  input: {
-    margin: 16,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    borderRadius: 8,
-    backgroundColor: "#f0f0f0",
-    fontSize: 16,
-  },
-  separator: { height: 1, marginLeft: 84, backgroundColor: "#e5e5e5" },
-  empty: { padding: 24, textAlign: "center", color: "#737373" },
-});
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
+    container: { flex: 1, backgroundColor: colors.background },
+    input: {
+      margin: 16,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      borderRadius: 8,
+      backgroundColor: colors.surfaceMuted,
+      color: colors.text,
+      fontSize: 16,
+    },
+    empty: { padding: 24, textAlign: "center", color: colors.textMuted },
+  });
+}

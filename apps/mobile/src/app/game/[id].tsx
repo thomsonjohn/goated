@@ -5,16 +5,21 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { GameCover } from "@/components/GameCover";
 import { getFakeGame } from "@/fake/games";
 import { getFakeLibraryEntry } from "@/fake/library";
+import { Colors } from "@/theme/colors";
+import { useTheme } from "@/theme/ThemeProvider";
+import { useMemo } from "react";
 
 export default function GameScreen() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { id } = useLocalSearchParams<{ id: string }>();
   const game = getFakeGame(Number(id));
 
   if (!game) {
     return (
-      <View style={styles.center}>
+      <View style={[styles.screen, styles.center]}>
         <Stack.Screen options={{ title: "Not found" }} />
-        <Text>No game with id {id}</Text>
+        <Text style={styles.body}>No game with id {id}</Text>
       </View>
     );
   }
@@ -54,12 +59,14 @@ export default function GameScreen() {
         <Text style={styles.cardTitle}>Your tracking</Text>
         {entry ? (
           <>
-            <Text>{STATUS_LABELS[entry.status]}</Text>
+            <Text style={styles.body}>{STATUS_LABELS[entry.status]}</Text>
             {entry.rating !== null ? (
-              <Text>{ratingToStars(entry.rating)}</Text>
+              <Text style={styles.body}>{ratingToStars(entry.rating)}</Text>
             ) : null}
             {entry.minutesPlayed !== null ? (
-              <Text>{formatPlaytime(entry.minutesPlayed)}</Text>
+              <Text style={styles.body}>
+                {formatPlaytime(entry.minutesPlayed)}
+              </Text>
             ) : null}
           </>
         ) : (
@@ -72,23 +79,31 @@ export default function GameScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { backgroundColor: "#fff" },
-  content: { padding: 16, gap: 16 },
-  center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  header: { flexDirection: "row", gap: 16 },
-  headerText: { flex: 1, gap: 6 },
-  title: { fontSize: 22, fontWeight: "700" },
-  meta: { fontSize: 14, color: "#737373" },
-  chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
-  chip: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 999,
-    backgroundColor: "#f0f0f0",
-  },
-  chipText: { fontSize: 13 },
-  summary: { fontSize: 15, lineHeight: 22 },
-  card: { padding: 16, gap: 6, borderRadius: 12, backgroundColor: "#f7f5ff" },
-  cardTitle: { fontSize: 16, fontWeight: "600" },
-});
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
+    screen: { flex: 1, backgroundColor: colors.background },
+    content: { padding: 16, gap: 16 },
+    center: { alignItems: "center", justifyContent: "center" },
+    header: { flexDirection: "row", gap: 16 },
+    headerText: { flex: 1, gap: 6 },
+    title: { fontSize: 22, fontWeight: "700", color: colors.text },
+    meta: { fontSize: 14, color: colors.textMuted },
+    body: { fontSize: 15, color: colors.text },
+    chips: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+    chip: {
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+      borderRadius: 999,
+      backgroundColor: colors.surfaceMuted,
+    },
+    chipText: { fontSize: 13, color: colors.text },
+    summary: { fontSize: 15, lineHeight: 22, color: colors.text },
+    card: {
+      padding: 16,
+      gap: 6,
+      borderRadius: 12,
+      backgroundColor: colors.surface,
+    },
+    cardTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
+  });
+}

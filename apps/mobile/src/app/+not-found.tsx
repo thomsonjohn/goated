@@ -1,7 +1,14 @@
 import { Link, Stack } from "expo-router";
+import { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
+import type { Colors } from "@/theme/colors";
+import { useTheme } from "@/theme/ThemeProvider";
+
 export default function NotFoundScreen() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
+
   return (
     <>
       <Stack.Screen options={{ title: "Not Found" }} />
@@ -15,19 +22,23 @@ export default function NotFoundScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: "bold",
-    marginBottom: 16,
-  },
-  link: {
-    fontSize: 16,
-    color: "#7c3aed",
-  },
-});
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
+    container: {
+      flex: 1,
+      justifyContent: "center",
+      alignItems: "center",
+      backgroundColor: colors.background,
+    },
+    title: {
+      fontSize: 18,
+      fontWeight: "bold",
+      marginBottom: 16,
+      color: colors.text,
+    },
+    link: {
+      fontSize: 16,
+      color: colors.primary,
+    },
+  });
+}

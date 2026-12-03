@@ -1,6 +1,9 @@
 import { coverUrl } from "@goated/shared";
 import { Image } from "expo-image";
 import { StyleSheet, Text, View } from "react-native";
+import { useTheme } from "@/theme/ThemeProvider";
+import { Colors } from "@/theme/colors";
+import { useMemo } from "react";
 
 type Props = {
   imageId: string | null;
@@ -8,6 +11,8 @@ type Props = {
 };
 
 export function GameCover({ imageId, width }: Props) {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   if (!imageId) {
     return (
       <View style={[styles.cover, styles.placeholder, { width }]}>
@@ -26,8 +31,18 @@ export function GameCover({ imageId, width }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  cover: { aspectRatio: 3 / 4, borderRadius: 6, backgroundColor: "#e5e5e5" },
-  placeholder: { alignItems: "center", justifyContent: "center" },
-  placeholderText: { fontSize: 10, color: "#737373", textAlign: "center" },
-});
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
+    cover: {
+      aspectRatio: 3 / 4,
+      borderRadius: 6,
+      backgroundColor: colors.surfaceMuted,
+    },
+    placeholder: { alignItems: "center", justifyContent: "center" },
+    placeholderText: {
+      fontSize: 10,
+      color: colors.textMuted,
+      textAlign: "center",
+    },
+  });
+}
