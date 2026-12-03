@@ -15,6 +15,7 @@ export const games = pgTable("games", {
   slug: text("slug").notNull(),
   coverImageId: text("cover_image_id"),
   firstReleaseDate: date("first_release_date", { mode: "string" }),
+  summary: text("summary"),
   platforms: text("platforms")
     .array()
     .notNull()
