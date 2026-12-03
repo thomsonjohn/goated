@@ -5,7 +5,7 @@ import {
   type GameStatus,
   type LibraryEntry,
 } from "@goated/shared";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   FlatList,
   ScrollView,
@@ -18,27 +18,31 @@ import {
 import { GameRow } from "@/components/GameRow";
 import { StatusChip } from "@/components/StatusChip";
 import { FAKE_LIBRARY } from "@/fake/library";
-
-function renderLibraryEntry({ item }: { item: LibraryEntry }) {
-  const status = STATUS_LABELS[item.status];
-
-  return (
-    <GameRow game={item.game}>
-      <Text style={styles.status}>
-        {item.rating === null
-          ? status
-          : `${status} • ${ratingToStars(item.rating)}`}
-      </Text>
-    </GameRow>
-  );
-}
+import type { Colors } from "@/theme/colors";
+import { useTheme } from "@/theme/ThemeProvider";
 
 function entryKey(entry: LibraryEntry) {
   return String(entry.game.id);
 }
 
 export default function LibraryScreen() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const [filter, setFilter] = useState<GameStatus | "all">("all");
+
+  function renderLibraryEntry({ item }: { item: LibraryEntry }) {
+    const status = STATUS_LABELS[item.status];
+
+    return (
+      <GameRow game={item.game}>
+        <Text style={styles.status}>
+          {item.rating === null
+            ? status
+            : `${status} • ${ratingToStars(item.rating)}`}
+        </Text>
+      </GameRow>
+    );
+  }
 
   const groups = GAME_STATUSES.map((status) => ({
     key: status,
@@ -101,23 +105,26 @@ export default function LibraryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "#fff" },
-  chipScroll: { flexGrow: 0 },
-  chips: {
-    alignItems: "center",
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    gap: 8,
-  },
-  list: { flex: 1 },
-  sectionHeader: {
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 4,
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  status: { fontSize: 13, color: "#737373" },
-  empty: { padding: 24, textAlign: "center", color: "#737373" },
-});
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
+    container: { flex: 1, backgroundColor: colors.background },
+    chipScroll: { flexGrow: 0 },
+    chips: {
+      alignItems: "center",
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      gap: 8,
+    },
+    list: { flex: 1 },
+    sectionHeader: {
+      paddingHorizontal: 16,
+      paddingTop: 12,
+      paddingBottom: 4,
+      fontSize: 16,
+      fontWeight: "700",
+      color: colors.text,
+    },
+    status: { fontSize: 13, color: colors.textMuted },
+    empty: { padding: 24, textAlign: "center", color: colors.textMuted },
+  });
+}

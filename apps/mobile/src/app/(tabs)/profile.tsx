@@ -1,11 +1,14 @@
 import type { GameStatus } from "@goated/shared";
 import { Image } from "expo-image";
+import { useMemo } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { GameRow } from "@/components/GameRow";
 import { FAKE_LIBRARY } from "@/fake/library";
 import { FAKE_PROFILE } from "@/fake/profile";
+import type { Colors } from "@/theme/colors";
+import { useTheme } from "@/theme/ThemeProvider";
 
 const PROFILE_STATS: { status: GameStatus; label: string }[] = [
   { status: "playing", label: "Playing" },
@@ -35,10 +38,12 @@ function getInitials(displayName: string, username: string) {
 }
 
 export default function ProfileScreen() {
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
   const { displayName, username, avatarUrl, bio, isPublic } = FAKE_PROFILE;
 
   return (
-    <SafeAreaView style={{ flex: 1 }} edges={["top", "left", "right"]}>
+    <SafeAreaView style={styles.container} edges={["left", "right"]}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
         <View style={styles.profile}>
           {avatarUrl ? (
@@ -94,49 +99,67 @@ export default function ProfileScreen() {
   );
 }
 
-const styles = StyleSheet.create({
-  scroll: { flex: 1, backgroundColor: "#fff" },
-  content: { paddingVertical: 24, gap: 24 },
-  profile: { alignItems: "center", gap: 4, paddingHorizontal: 16 },
-  avatar: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "#ede9fe",
-    justifyContent: "center",
-    alignItems: "center",
-    marginBottom: 8,
-  },
-  initials: { fontSize: 28, fontWeight: "700", color: "#5b21b6" },
-  displayName: { fontSize: 24, fontWeight: "700", textAlign: "center" },
-  username: { fontSize: 14, color: "#737373", textAlign: "center" },
-  bio: { marginTop: 4, fontSize: 15, textAlign: "center" },
-  visibility: {
-    marginTop: 4,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-    backgroundColor: "#f0f0f0",
-    color: "#525252",
-    fontSize: 12,
-  },
-  stats: { flexDirection: "row", gap: 8, paddingHorizontal: 16 },
-  stat: {
-    flex: 1,
-    alignItems: "center",
-    gap: 4,
-    paddingHorizontal: 4,
-    paddingVertical: 12,
-    borderRadius: 8,
-    backgroundColor: "#f5f5f5",
-  },
-  count: { fontSize: 20, fontWeight: "700" },
-  statLabel: { fontSize: 13, color: "#525252", textAlign: "center" },
-  sectionTitle: {
-    paddingHorizontal: 16,
-    marginBottom: 4,
-    fontSize: 16,
-    fontWeight: "700",
-  },
-  empty: { paddingHorizontal: 16, paddingVertical: 12, color: "#737373" },
-});
+function createStyles(colors: Colors) {
+  return StyleSheet.create({
+    container: { flex: 1, backgroundColor: colors.background },
+    scroll: { flex: 1 },
+    content: { paddingVertical: 24, gap: 24 },
+    profile: { alignItems: "center", gap: 4, paddingHorizontal: 16 },
+    avatar: {
+      width: 80,
+      height: 80,
+      borderRadius: 40,
+      backgroundColor: colors.surface,
+      justifyContent: "center",
+      alignItems: "center",
+      marginBottom: 8,
+    },
+    initials: { fontSize: 28, fontWeight: "700", color: colors.primary },
+    displayName: {
+      fontSize: 24,
+      fontWeight: "700",
+      textAlign: "center",
+      color: colors.text,
+    },
+    username: { fontSize: 14, color: colors.textMuted, textAlign: "center" },
+    bio: {
+      marginTop: 4,
+      fontSize: 15,
+      textAlign: "center",
+      color: colors.text,
+    },
+    visibility: {
+      marginTop: 4,
+      paddingHorizontal: 10,
+      paddingVertical: 4,
+      borderRadius: 12,
+      backgroundColor: colors.surfaceMuted,
+      color: colors.text,
+      fontSize: 12,
+    },
+    stats: { flexDirection: "row", gap: 8, paddingHorizontal: 16 },
+    stat: {
+      flex: 1,
+      alignItems: "center",
+      gap: 4,
+      paddingHorizontal: 4,
+      paddingVertical: 12,
+      borderRadius: 8,
+      backgroundColor: colors.surfaceMuted,
+    },
+    count: { fontSize: 20, fontWeight: "700", color: colors.text },
+    statLabel: { fontSize: 13, color: colors.text, textAlign: "center" },
+    sectionTitle: {
+      paddingHorizontal: 16,
+      marginBottom: 4,
+      fontSize: 16,
+      fontWeight: "700",
+      color: colors.text,
+    },
+    empty: {
+      paddingHorizontal: 16,
+      paddingVertical: 12,
+      color: colors.textMuted,
+    },
+  });
+}
