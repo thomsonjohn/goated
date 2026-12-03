@@ -18,7 +18,9 @@ export function createApp(deps: AppDeps) {
   app.use(logger());
   app.use(secureHeaders());
 
-  app.get("/", (c) => c.json({ name: APP_NAME }));
+  app.get("/", (c) =>
+    c.json({ name: APP_NAME, message: "Deployed from GitHub 🚀" }),
+  );
 
   app.get("/health", async (c) => {
     const databaseUp = await deps.checkDatabase();
