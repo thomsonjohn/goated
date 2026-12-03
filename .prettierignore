@@ -1,2 +1,3 @@
 pnpm-lock.yaml
 **/expo-env.d.ts
+app/api/drizzle
