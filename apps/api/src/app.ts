@@ -31,7 +31,7 @@ export function createApp(deps: AppDeps) {
     );
   });
 
-  app.notFound((c) => c.json({ error: "Not Found" }, 404));
+  app.notFound((c) => c.json({ error: "Not found" }, 404));
 
   app.onError((err, c) => {
     if (err instanceof HTTPException) {
