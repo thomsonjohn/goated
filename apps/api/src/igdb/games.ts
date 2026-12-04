@@ -43,8 +43,19 @@ export async function searchIgdbGames(
   igdb: IgdbClient,
   text: string,
 ): Promise<IgdbGame[]> {
-  const body = `search "${cleanSearchText(text)}"; ${GAME_FIELDS} where version_parent = null; limit 20;`;
-  return z.array(IgdbGameSchema).parse(await igdb.query("games", body));
+  const clean = cleanSearchText(text);
+
+  // 1. Full-text search: ranked by relevance, but only matches whole words.
+  const searchBody = `search "${clean}"; ${GAME_FIELDS} where version_parent = null; limit 20;`;
+  const results = z
+    .array(IgdbGameSchema)
+    .parse(await igdb.query("games", searchBody));
+  if (results.length > 0) return results;
+
+  // 2. Fallback: names that contain the text anywhere ("zeld" finds Zelda).
+  // ~ is case-insensitive, and * means "anything" before or after.
+  const containsBody = `${GAME_FIELDS} where name ~ *"${clean}"* & version_parent = null; sort total_rating_count desc; limit 20;`;
+  return z.array(IgdbGameSchema).parse(await igdb.query("games", containsBody));
 }
 
 export async function getIgdbGame(
