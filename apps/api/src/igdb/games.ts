@@ -1,0 +1,78 @@
+import type { GameDetail, GameSummary } from "@goated/shared";
+import { z } from "zod";
+import type { IgdbClient } from "./client";
+
+const IgdbGameSchema = z.object({
+  id: z.number(),
+  name: z.string(),
+  slug: z.string(),
+  summary: z.string().optional(),
+  first_release_date: z.number().optional(),
+  cover: z
+    .object({
+      image_id: z.string(),
+    })
+    .optional(),
+  genres: z
+    .array(
+      z.object({
+        id: z.number(),
+        name: z.string(),
+      }),
+    )
+    .optional(),
+  platforms: z
+    .array(
+      z.object({
+        name: z.string(),
+      }),
+    )
+    .optional(),
+});
+
+export type IgdbGame = z.infer<typeof IgdbGameSchema>;
+
+const GAME_FIELDS =
+  "fields name, slug, summary, first_release_date, cover.image_id, genres.id, genres.name, platforms.name;";
+
+function cleanSearchText(text: string): string {
+  return text.replace(/["\\]/g, " ").trim();
+}
+
+export async function searchIgdbGames(
+  igdb: IgdbClient,
+  text: string,
+): Promise<IgdbGame[]> {
+  const body = `search "${cleanSearchText(text)}"; ${GAME_FIELDS} where version_parent = null; limit 20;`;
+  return z.array(IgdbGameSchema).parse(await igdb.query("games", body));
+}
+
+export async function getIgdbGame(
+  idgb: IgdbClient,
+  id: number,
+): Promise<IgdbGame | null> {
+  const body = `${GAME_FIELDS} where id = ${id};`;
+  const [game] = z.array(IgdbGameSchema).parse(await idgb.query("games", body));
+  return game ?? null;
+}
+
+export function releaseDate(game: IgdbGame): string | null {
+  if (game.first_release_date === undefined) return null;
+  return new Date(game.first_release_date * 1000).toISOString().slice(0, 10);
+}
+
+export function toGameSummary(game: IgdbGame): GameSummary {
+  const date = releaseDate(game);
+  return {
+    id: game.id,
+    name: game.name,
+    coverImageId: game.cover?.image_id ?? null,
+    releaseYear: date ? Number(date.slice(0, 4)) : null,
+    genres: game.genres?.map((genre) => genre.name) ?? [],
+    platforms: game.platforms?.map((platform) => platform.name) ?? [],
+  };
+}
+
+export function toGameDetail(game: IgdbGame): GameDetail {
+  return { ...toGameSummary(game), summary: game.summary ?? null };
+}
