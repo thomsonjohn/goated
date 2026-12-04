@@ -10,6 +10,7 @@ export function makeApp(overrides: Partial<AppDeps> = {}) {
   return createApp({
     checkDatabase: async () => true,
     games: emptyGames,
+    corsOrigins: ["http://localhost:8081"],
     ...overrides,
   });
 }

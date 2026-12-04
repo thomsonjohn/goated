@@ -8,10 +8,13 @@ import { IgdbError } from "./igdb/errors";
 import { responseTime } from "./middleware/response-time";
 import { APP_NAME } from "@goated/shared";
 import { createGamesRoutes } from "./routes/games";
+import { cors } from "hono/cors";
+import { rateLimit } from "./middleware/rate-limit";
 
 export interface AppDeps {
   checkDatabase: () => Promise<boolean>;
   games: GamesService;
+  corsOrigins: string[];
 }
 
 export function createApp(deps: AppDeps) {
@@ -21,6 +24,8 @@ export function createApp(deps: AppDeps) {
   app.use(requestId());
   app.use(logger());
   app.use(secureHeaders());
+  app.use(cors({ origin: deps.corsOrigins, maxAge: 600 }));
+  app.use("/games/*", rateLimit({ windowMs: 60_000, limit: 60 }));
 
   app.get("/", (c) =>
     c.json({ name: APP_NAME, message: "Deployed from GitHub 🚀" }),
