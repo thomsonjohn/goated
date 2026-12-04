@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { createApp } from "./app";
+import { makeApp } from "./test-helpers";
 
 describe("GET /health", () => {
   it("returns 200 when the database is up", async () => {
-    const app = createApp({ checkDatabase: async () => true });
+    const app = makeApp();
 
     const res = await app.request("/health");
 
@@ -14,7 +14,7 @@ describe("GET /health", () => {
 
 describe("GET /health when the database is down", () => {
   it("returns 503 and reports the database as down", async () => {
-    const app = createApp({ checkDatabase: async () => false });
+    const app = makeApp({ checkDatabase: async () => false });
 
     const res = await app.request("/health");
 
@@ -25,7 +25,7 @@ describe("GET /health when the database is down", () => {
 
 describe("unknown routes", () => {
   it("return 404 as JSON", async () => {
-    const app = createApp({ checkDatabase: async () => true });
+    const app = makeApp();
 
     const res = await app.request("/nope");
 
@@ -36,7 +36,7 @@ describe("unknown routes", () => {
 
 describe("middleware", () => {
   it("adds a response time header", async () => {
-    const app = createApp({ checkDatabase: async () => true });
+    const app = makeApp();
 
     const res = await app.request("/");
 

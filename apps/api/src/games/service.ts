@@ -22,7 +22,7 @@ export interface GameStore {
   save(game: IgdbGame): Promise<void>;
 }
 
-export interface GameService {
+export interface GamesService {
   search(query: string): Promise<GameSummary[]>;
   getById(id: number): Promise<GameDetail | null>;
 }
@@ -33,7 +33,7 @@ interface GameServiceDeps {
   now?: () => number;
 }
 
-export function createGamesService(deps: GameServiceDeps): GameService {
+export function createGamesService(deps: GameServiceDeps): GamesService {
   const now = deps.now ?? Date.now;
   const searchCache = createTtlCache<GameSummary[]>({
     ttlMs: SEARCH_TTL_MS,
