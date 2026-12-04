@@ -15,7 +15,7 @@ const tokens = createTokenProvider({
 const igdb = createIgdbClient({ clientId: env.TWITCH_CLIENT_ID, tokens });
 const games = createGamesService({ igdb, store: gameStore });
 
-const app = createApp({ checkDatabase, games });
+const app = createApp({ checkDatabase, games, corsOrigins: env.CORS_ORIGINS });
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
   console.log(`API listening on port ${info.port} (${env.NODE_ENV})`);

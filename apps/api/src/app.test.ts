@@ -43,3 +43,27 @@ describe("middleware", () => {
     expect(res.headers.get("x-response-time")).toMatch(/^\d+\.\dms$/);
   });
 });
+
+describe("CORS", () => {
+  it("allows the configured web origin", async () => {
+    const app = makeApp();
+
+    const res = await app.request("/health", {
+      headers: { Origin: "http://localhost:8081" },
+    });
+
+    expect(res.headers.get("access-control-allow-origin")).toBe(
+      "http://localhost:8081",
+    );
+  });
+
+  it("leaves the header off for any other origin", async () => {
+    const app = makeApp();
+
+    const res = await app.request("/health", {
+      headers: { Origin: "https://evil.example" },
+    });
+
+    expect(res.headers.get("access-control-allow-origin")).toBeNull();
+  });
+});
