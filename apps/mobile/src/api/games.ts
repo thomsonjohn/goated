@@ -12,7 +12,7 @@ export function useGameSearch(query: string, enabled: boolean) {
     queryKey: gameKeys.search(query),
     queryFn: ({ signal }) =>
       apiGet<GameSearchResponse>(
-        `/games/search?query=${encodeURIComponent(query)}`,
+        `/games/search?q=${encodeURIComponent(query)}`,
         signal,
       ),
     enabled,

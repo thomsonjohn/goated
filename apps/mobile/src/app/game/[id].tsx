@@ -1,25 +1,64 @@
 import { formatPlaytime, ratingToStars, STATUS_LABELS } from "@goated/shared";
 import { Stack, useLocalSearchParams } from "expo-router";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-
-import { GameCover } from "@/components/GameCover";
-import { getFakeGame } from "@/fake/games";
-import { getFakeLibraryEntry } from "@/fake/library";
-import { Colors } from "@/theme/colors";
-import { useTheme } from "@/theme/ThemeProvider";
 import { useMemo } from "react";
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+
+import { ApiError } from "@/api/client";
+import { useGame } from "@/api/games";
+import { GameCover } from "@/components/GameCover";
+import { getFakeLibraryEntry } from "@/fake/library";
+import type { Colors } from "@/theme/colors";
+import { useTheme } from "@/theme/ThemeProvider";
 
 export default function GameScreen() {
   const { colors } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { id } = useLocalSearchParams<{ id: string }>();
-  const game = getFakeGame(Number(id));
+  const gameId = Number(id);
+  const { data: game, isPending, isError, error, refetch } = useGame(gameId);
 
-  if (!game) {
+  const validId = Number.isInteger(gameId) && gameId > 0;
+  const notFound =
+    !validId || (isError && error instanceof ApiError && error.status === 404);
+
+  if (notFound) {
     return (
       <View style={[styles.screen, styles.center]}>
         <Stack.Screen options={{ title: "Not found" }} />
         <Text style={styles.body}>No game with id {id}</Text>
+      </View>
+    );
+  }
+
+  if (isError) {
+    return (
+      <View style={[styles.screen, styles.center]}>
+        <Stack.Screen options={{ title: "Error" }} />
+        <Text style={styles.body}>Couldn&apos;t load this game.</Text>
+        <Text style={styles.meta}>{error.message}</Text>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => refetch()}
+          style={styles.retry}
+        >
+          <Text style={styles.retryText}>Try again</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  if (isPending) {
+    return (
+      <View style={[styles.screen, styles.center]}>
+        <Stack.Screen options={{ title: "" }} />
+        <ActivityIndicator color={colors.primary} />
       </View>
     );
   }
@@ -83,7 +122,7 @@ function createStyles(colors: Colors) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     content: { padding: 16, gap: 16 },
-    center: { alignItems: "center", justifyContent: "center" },
+    center: { alignItems: "center", justifyContent: "center", gap: 12 },
     header: { flexDirection: "row", gap: 16 },
     headerText: { flex: 1, gap: 6 },
     title: { fontSize: 22, fontWeight: "700", color: colors.text },
@@ -105,5 +144,12 @@ function createStyles(colors: Colors) {
       backgroundColor: colors.surface,
     },
     cardTitle: { fontSize: 16, fontWeight: "600", color: colors.text },
+    retry: {
+      paddingHorizontal: 16,
+      paddingVertical: 8,
+      borderRadius: 8,
+      backgroundColor: colors.primary,
+    },
+    retryText: { color: colors.onPrimary, fontWeight: "600" },
   });
 }
