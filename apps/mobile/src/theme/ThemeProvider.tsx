@@ -13,7 +13,7 @@ import { palettes, type ColorScheme, type Colors } from "./colors";
 export const APPEARANCE_PREFERENCES = ["system", "light", "dark"] as const;
 export type AppearancePreference = (typeof APPEARANCE_PREFERENCES)[number];
 
-const STORAGE_KEY = "goated.appearnace";
+const STORAGE_KEY = "goated.appearance";
 
 interface ThemeContextValue {
   preference: AppearancePreference;
@@ -42,7 +42,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       })
       .catch(() => {}) // storage failing shouldn't stop the app; fall back to system
       .finally(() => setLoaded(true));
-  }, [preference]);
+  }, []);
 
   // On iOS and Android, also tell native UI (keyboard, alerts) which scheme to use
   useEffect(() => {
