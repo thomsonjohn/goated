@@ -1,3 +1,4 @@
+import { QueryClientProvider } from "@tanstack/react-query";
 import {
   DarkTheme,
   DefaultTheme,
@@ -5,14 +6,21 @@ import {
   type Theme,
 } from "expo-router/react-navigation";
 import { Stack } from "expo-router";
-import { ThemeProvider, useTheme } from "../theme/ThemeProvider";
 import { StatusBar } from "expo-status-bar";
 
+import { queryClient } from "@/api/query-client";
+import { useAppFocus } from "@/hooks/useAppFocus";
+import { ThemeProvider, useTheme } from "@/theme/ThemeProvider";
+
 export default function RootLayout() {
+  useAppFocus();
+
   return (
-    <ThemeProvider>
-      <ThemedApp />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <ThemedApp />
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }
 
