@@ -10,6 +10,7 @@ import {
 } from "react-native";
 
 import { GameRow } from "@/components/GameRow";
+import { DiscoverFeed } from "@/components/DiscoverFeed";
 import { useTheme } from "@/theme/ThemeProvider";
 import type { Colors } from "@/theme/colors";
 import { GameSearchQuerySchema } from "@goated/shared";
@@ -29,7 +30,7 @@ function Separator() {
   );
 }
 
-export default function SearchScreen() {
+export default function DiscoverScreen() {
   const { colors, scheme } = useTheme();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const [query, setQuery] = useState("");
@@ -41,6 +42,7 @@ export default function SearchScreen() {
   const search = useGameSearch(debouncedQuery, canSearch);
   const results = search.data?.results ?? [];
 
+  const showDiscover = query.trim() === "";
   let message: ReactNode = null;
 
   if (!canSearch) {
@@ -70,8 +72,28 @@ export default function SearchScreen() {
     );
   }
 
+  let content: ReactNode;
+  if (showDiscover) {
+    content = <DiscoverFeed />;
+  } else if (message) {
+    content = message;
+  } else {
+    content = (
+      <FlatList
+        data={results}
+        keyExtractor={(game) => String(game.id)}
+        renderItem={({ item }) => <GameRow game={item} />}
+        ItemSeparatorComponent={Separator}
+        style={search.isPlaceholderData ? styles.stale : undefined}
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      />
+    );
+  }
+
   return (
-    <View style={styles.container}>
+    <View style={styles.container} collapsable={false}>
       <View style={styles.searchRow}>
         <TextInput
           value={query}
@@ -92,17 +114,7 @@ export default function SearchScreen() {
           />
         ) : null}
       </View>
-      {message ?? (
-        <FlatList
-          data={results}
-          keyExtractor={(game) => String(game.id)}
-          renderItem={({ item }) => <GameRow game={item} />}
-          ItemSeparatorComponent={Separator}
-          style={search.isPlaceholderData ? styles.stale : undefined}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode="on-drag"
-        />
-      )}
+      {content}
     </View>
   );
 }
