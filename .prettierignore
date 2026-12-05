@@ -1,3 +1,5 @@
 pnpm-lock.yaml
 **/expo-env.d.ts
 apps/api/drizzle
+apps/mobile/ios
+apps/mobile/android

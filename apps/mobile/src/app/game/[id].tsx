@@ -1,4 +1,4 @@
-import { formatPlaytime, ratingToStars, STATUS_LABELS } from "@goated/shared";
+import { formatPlaytime, ratingToStars, STATUS_LABELS } from "@squadron/shared";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { useMemo } from "react";
 import {

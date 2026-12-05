@@ -1,4 +1,4 @@
-import type { GameDetail } from "@goated/shared";
+import type { GameDetail } from "@squadron/shared";
 
 export const FAKE_GAMES: GameDetail[] = [
   {

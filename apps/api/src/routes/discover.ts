@@ -1,4 +1,4 @@
-import type { DiscoverResponse } from "@goated/shared";
+import type { DiscoverResponse } from "@squadron/shared";
 import { Hono } from "hono";
 import type { DiscoverService } from "../discover/service";
 

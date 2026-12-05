@@ -1,4 +1,4 @@
-export const APP_NAME = "Goated";
+export const APP_NAME = "Squadron";
 
 export * from "./games";
 export * from "./discover";

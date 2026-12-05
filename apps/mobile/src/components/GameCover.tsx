@@ -1,4 +1,4 @@
-import { coverUrl } from "@goated/shared";
+import { coverUrl } from "@squadron/shared";
 import { Image } from "expo-image";
 import { StyleSheet, Text, View } from "react-native";
 import { useTheme } from "@/theme/ThemeProvider";

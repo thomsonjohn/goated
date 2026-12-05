@@ -1,5 +1,5 @@
 {
-  "name": "@goated/api",
+  "name": "@squadron/api",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -16,7 +16,7 @@
     "migrate": "node dist/migrate.mjs"
   },
   "dependencies": {
-    "@goated/shared": "workspace:*",
+    "@squadron/shared": "workspace:*",
     "@hono/node-server": "^2.1.11",
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.23",

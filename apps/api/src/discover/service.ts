@@ -3,7 +3,7 @@ import type {
   GameDetail,
   GameOfTheMoment,
   GameSummary,
-} from "@goated/shared";
+} from "@squadron/shared";
 import type { GamesService } from "../games/service";
 
 export interface FeaturedPick {

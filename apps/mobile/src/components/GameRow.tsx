@@ -1,4 +1,4 @@
-import type { GameSummary } from "@goated/shared";
+import type { GameSummary } from "@squadron/shared";
 import { StyleSheet, Text, View, Pressable } from "react-native";
 import { Link } from "expo-router";
 

@@ -1,11 +1,11 @@
 {
-  "name": "goated",
+  "name": "squadron",
   "private": true,
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "mobile": "pnpm --filter @goated/mobile start",
-    "api": "pnpm --filter @goated/api dev",
+    "mobile": "pnpm --filter @squadron/mobile start",
+    "api": "pnpm --filter @squadron/api dev",
     "lint": "pnpm -r run lint",
     "typecheck": "pnpm -r run typecheck",
     "format": "prettier --write .",

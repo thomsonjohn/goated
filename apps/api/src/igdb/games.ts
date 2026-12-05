@@ -1,4 +1,4 @@
-import type { GameDetail, GameSummary } from "@goated/shared";
+import type { GameDetail, GameSummary } from "@squadron/shared";
 import { z } from "zod";
 import type { IgdbClient } from "./client";
 
