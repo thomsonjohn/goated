@@ -3,6 +3,8 @@ import { createApp } from "./app";
 import { pool } from "./db/client";
 import { checkDatabase } from "./db/health";
 import { env } from "./env";
+import { createDiscoverService } from "./discover/service";
+import { featuredStore } from "./discover/store";
 import { createGamesService } from "./games/service";
 import { gameStore } from "./games/store";
 import { createIgdbClient } from "./igdb/client";
@@ -14,8 +16,18 @@ const tokens = createTokenProvider({
 });
 const igdb = createIgdbClient({ clientId: env.TWITCH_CLIENT_ID, tokens });
 const games = createGamesService({ igdb, store: gameStore });
+const discover = createDiscoverService({
+  games,
+  featured: featuredStore,
+});
 
-const app = createApp({ checkDatabase, games, corsOrigins: env.CORS_ORIGINS });
+const app = createApp({
+  checkDatabase,
+  games,
+  discover,
+  corsOrigins: env.CORS_ORIGINS,
+  adminToken: env.ADMIN_TOKEN,
+});
 
 const server = serve({ fetch: app.fetch, port: env.PORT }, (info) => {
   console.log(`API listening on port ${info.port} (${env.NODE_ENV})`);
