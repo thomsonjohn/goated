@@ -10,6 +10,7 @@ export interface Colors {
   pressed: string;
   primary: string;
   onPrimary: string;
+  primaryContainer: string;
 }
 
 export const palettes: Record<ColorScheme, Colors> = {
@@ -23,6 +24,7 @@ export const palettes: Record<ColorScheme, Colors> = {
     pressed: "#f5f5f5",
     primary: "#9b8cee",
     onPrimary: "#ffffff",
+    primaryContainer: "#e9e4fc",
   },
   dark: {
     background: "#141218",
@@ -34,5 +36,6 @@ export const palettes: Record<ColorScheme, Colors> = {
     pressed: "#1d1a22",
     primary: "#a78bfa",
     onPrimary: "#0a0a0a",
+    primaryContainer: "#3b3057",
   },
 };
