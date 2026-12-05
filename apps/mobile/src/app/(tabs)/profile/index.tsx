@@ -3,6 +3,8 @@ import { Image } from "expo-image";
 import { useMemo } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import SettingsIcon from "@expo/material-symbols/settings.xml";
+import { router, Stack } from "expo-router";
 
 import { GameRow } from "@/components/GameRow";
 import { FAKE_LIBRARY } from "@/fake/library";
@@ -43,8 +45,23 @@ export default function ProfileScreen() {
   const { displayName, username, avatarUrl, bio, isPublic } = FAKE_PROFILE;
 
   return (
-    <SafeAreaView style={styles.container} edges={["left", "right"]}>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
+    <SafeAreaView
+      style={styles.container}
+      edges={["left", "right"]}
+      collapsable={false}
+    >
+      <Stack.Toolbar placement="right">
+        <Stack.Toolbar.Button
+          icon={process.env.EXPO_OS === "ios" ? "gearshape" : SettingsIcon}
+          accessibilityLabel="Settings"
+          onPress={() => router.push("/settings")}
+        />
+      </Stack.Toolbar>
+
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        contentContainerStyle={styles.content}
+      >
         <View style={styles.profile}>
           {avatarUrl ? (
             <Image
