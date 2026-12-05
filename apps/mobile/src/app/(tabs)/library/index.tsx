@@ -59,6 +59,7 @@ export default function LibraryScreen() {
     <View style={styles.container}>
       <ScrollView
         horizontal
+        contentInsetAdjustmentBehavior="never"
         showsHorizontalScrollIndicator={false}
         style={styles.chipScroll}
         contentContainerStyle={styles.chips}
@@ -80,6 +81,7 @@ export default function LibraryScreen() {
       {filter === "all" ? (
         <SectionList
           style={styles.list}
+          contentInsetAdjustmentBehavior="automatic"
           sections={groups.filter(({ data }) => data.length > 0)}
           keyExtractor={entryKey}
           renderItem={renderLibraryEntry}
@@ -94,6 +96,7 @@ export default function LibraryScreen() {
       ) : (
         <FlatList
           key={filter}
+          contentInsetAdjustmentBehavior="automatic"
           style={styles.list}
           data={groups.find(({ key }) => key === filter)?.data ?? []}
           keyExtractor={entryKey}

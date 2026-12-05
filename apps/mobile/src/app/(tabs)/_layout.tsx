@@ -1,73 +1,58 @@
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { Link, Tabs } from "expo-router";
+import { NativeTabs } from "expo-router/native-tabs";
+import { Platform } from "react-native";
+
 import { useTheme } from "@/theme/ThemeProvider";
-import { Pressable, StyleSheet, Platform } from "react-native";
 
 export default function TabLayout() {
   const { colors } = useTheme();
+  const isAndroid = Platform.OS === "android";
+
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textMuted,
-      }}
+    <NativeTabs
+      tintColor={colors.primary}
+      // iOS draws its own Liquid Glass bar, so only colour the Android bar.
+      backgroundColor={isAndroid ? colors.surface : undefined}
+      indicatorColor={colors.primaryContainer}
+      iconColor={
+        isAndroid
+          ? { default: colors.textMuted, selected: colors.text }
+          : undefined
+      }
+      labelStyle={
+        isAndroid
+          ? {
+              default: { color: colors.textMuted },
+              selected: { color: colors.text },
+            }
+          : undefined
+      }
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: "Discover",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="compass" color={color as string} size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="library"
-        options={{
-          title: "Library",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="library" color={color as string} size={size} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: "Profile",
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons
-              name="person-circle"
-              color={color as string}
-              size={size}
-            />
-          ),
-          headerRight: () => (
-            <Link href="/settings" asChild>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Settings"
-                hitSlop={8}
-                android_ripple={{ borderless: true, radius: 20 }}
-                style={styles.headerButton}
-              >
-                <Ionicons
-                  name={
-                    Platform.OS === "android"
-                      ? "settings-sharp"
-                      : "settings-outline"
-                  }
-                  size={24}
-                  color={Platform.OS === "ios" ? colors.primary : colors.text}
-                />
-              </Pressable>
-            </Link>
-          ),
-        }}
-      />
-    </Tabs>
+      <NativeTabs.Trigger name="(discover)">
+        <NativeTabs.Trigger.Label>Discover</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: "safari", selected: "safari.fill" }}
+          md="explore"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="library">
+        <NativeTabs.Trigger.Label>Library</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: "books.vertical", selected: "books.vertical.fill" }}
+          md="video_library"
+        />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="profile">
+        <NativeTabs.Trigger.Label>Profile</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{
+            default: "person.crop.circle",
+            selected: "person.crop.circle.fill",
+          }}
+          md="account_circle"
+        />
+      </NativeTabs.Trigger>
+    </NativeTabs>
   );
 }
-
-const styles = StyleSheet.create({
-  headerButton: { marginHorizontal: 12 },
-});
