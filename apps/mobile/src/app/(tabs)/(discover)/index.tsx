@@ -13,7 +13,7 @@ import { GameRow } from "@/components/GameRow";
 import { DiscoverFeed } from "@/components/DiscoverFeed";
 import { useTheme } from "@/theme/ThemeProvider";
 import type { Colors } from "@/theme/colors";
-import { GameSearchQuerySchema } from "@goated/shared";
+import { GameSearchQuerySchema } from "@squadron/shared";
 import { useGameSearch } from "@/api/games";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 

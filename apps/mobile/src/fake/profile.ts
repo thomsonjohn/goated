@@ -1,4 +1,4 @@
-import type { Profile } from "@goated/shared";
+import type { Profile } from "@squadron/shared";
 
 export const FAKE_PROFILE: Profile = {
   username: "johto",

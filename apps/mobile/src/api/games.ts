@@ -1,4 +1,4 @@
-import type { GameDetail, GameSearchResponse } from "@goated/shared";
+import type { GameDetail, GameSearchResponse } from "@squadron/shared";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { apiGet } from "./client";
 

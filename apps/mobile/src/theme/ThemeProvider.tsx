@@ -13,7 +13,7 @@ import { palettes, type ColorScheme, type Colors } from "./colors";
 export const APPEARANCE_PREFERENCES = ["system", "light", "dark"] as const;
 export type AppearancePreference = (typeof APPEARANCE_PREFERENCES)[number];
 
-const STORAGE_KEY = "goated.appearance";
+const STORAGE_KEY = "squadron.appearance";
 
 interface ThemeContextValue {
   preference: AppearancePreference;

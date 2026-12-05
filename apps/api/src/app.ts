@@ -7,7 +7,7 @@ import type { DiscoverService } from "./discover/service";
 import type { GamesService } from "./games/service";
 import { IgdbError } from "./igdb/errors";
 import { responseTime } from "./middleware/response-time";
-import { APP_NAME } from "@goated/shared";
+import { APP_NAME } from "@squadron/shared";
 import { createDiscoverRoutes } from "./routes/discover";
 import { createAdminRoutes } from "./routes/admin";
 import { createGamesRoutes } from "./routes/games";

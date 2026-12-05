@@ -5,6 +5,6 @@ export default defineConfig({
   format: "esm",
   platform: "node",
   fixedExtension: true,
-  noExternal: ["@goated/shared"],
+  noExternal: ["@squadron/shared"],
   clean: true,
 });

@@ -1,4 +1,4 @@
-import type { DiscoverResponse } from "@goated/shared";
+import type { DiscoverResponse } from "@squadron/shared";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "./client";
 

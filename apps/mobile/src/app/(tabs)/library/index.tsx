@@ -4,7 +4,7 @@ import {
   STATUS_LABELS,
   type GameStatus,
   type LibraryEntry,
-} from "@goated/shared";
+} from "@squadron/shared";
 import { useMemo, useState } from "react";
 import {
   FlatList,

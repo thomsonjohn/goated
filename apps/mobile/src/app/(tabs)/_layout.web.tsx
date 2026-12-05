@@ -54,7 +54,7 @@ export default function WebTabLayout() {
       <TabList asChild>
         <View style={styles.nav}>
           {showBrand && (
-            <Text style={[styles.brand, { color: colors.text }]}>Goated</Text>
+            <Text style={[styles.brand, { color: colors.text }]}>Squadron</Text>
           )}
 
           <TabTrigger name="(discover)" href="/" asChild>

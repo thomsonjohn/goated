@@ -1,4 +1,4 @@
-import type { GameOfTheMoment } from "@goated/shared";
+import type { GameOfTheMoment } from "@squadron/shared";
 import { describe, expect, it, vi } from "vitest";
 import { emptyDiscover, makeApp, TEST_ADMIN_TOKEN } from "../test-helpers";
 

@@ -1,4 +1,4 @@
-import type { GameOfTheMoment } from "@goated/shared";
+import type { GameOfTheMoment } from "@squadron/shared";
 import { Link } from "expo-router";
 import { useMemo } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";

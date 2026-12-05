@@ -1,4 +1,4 @@
-import type { GameStatus } from "@goated/shared";
+import type { GameStatus } from "@squadron/shared";
 import { Image } from "expo-image";
 import { useMemo } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";

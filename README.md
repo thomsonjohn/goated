@@ -1,10 +1,10 @@
-# Goated
+# Squadron
 
-Goated is an app for tracking your video games.
+Squadron is an app for tracking your video games.
 
 ## Tech stack
 
-### API (`@goated/api`)
+### API (`@squadron/api`)
 
 - **Node.js, TypeScript, and Hono** power the HTTP API. The `@hono/node-server` adapter serves Hono on Node.js.
 - **PostgreSQL** stores application data. The `pg` driver manages the pool of database connections.
@@ -14,7 +14,7 @@ Goated is an app for tracking your video games.
 
 [API source](apps/api)
 
-### Mobile (`@goated/mobile`)
+### Mobile (`@squadron/mobile`)
 
 - **React Native and TypeScript** provide the app’s UI, and **Expo** provides the development server and platform tooling. **React Native Web** supports running the app in a browser.
 - **Expo Router** maps files to screens and handles navigation between tabs and detail screens.
@@ -24,7 +24,7 @@ Goated is an app for tracking your video games.
 
 ### Shared packages
 
-- **`@goated/shared`** exports TypeScript types for games, library entries, and profiles, along with the app name, status labels, and helpers for cover URLs, playtime, and ratings. Both apps can reuse these definitions.
+- **`@squadron/shared`** exports TypeScript types for games, library entries, and profiles, along with the app name, status labels, and helpers for cover URLs, playtime, and ratings. Both apps can reuse these definitions.
 
 [Shared source](packages/shared)
 
@@ -41,7 +41,7 @@ Install and start Docker with Docker Compose. From the repository root, run thes
 ```bash
 cp -n apps/api/.env.example apps/api/.env
 pnpm db:up
-pnpm --filter @goated/api db:migrate
+pnpm --filter @squadron/api db:migrate
 pnpm api
 ```
 

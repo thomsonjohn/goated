@@ -20,4 +20,4 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
-      - run: pnpm --filter @goated/api build
+      - run: pnpm --filter @squadron/api build

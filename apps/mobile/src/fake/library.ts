@@ -1,4 +1,4 @@
-import type { LibraryEntry } from "@goated/shared";
+import type { LibraryEntry } from "@squadron/shared";
 
 import { getFakeGame } from "./games";
 

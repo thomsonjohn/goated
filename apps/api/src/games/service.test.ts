@@ -1,4 +1,4 @@
-import type { GameDetail } from "@goated/shared";
+import type { GameDetail } from "@squadron/shared";
 import { describe, expect, it, vi } from "vitest";
 import type { IgdbClient } from "../igdb/client";
 import { IgdbError } from "../igdb/errors";
