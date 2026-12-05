@@ -7,6 +7,7 @@ import {
   primaryKey,
   text,
   timestamp,
+  serial,
 } from "drizzle-orm/pg-core";
 
 export const games = pgTable("games", {
@@ -45,3 +46,23 @@ export const gameGenres = pgTable(
     index("game_genres_genre_id_idx").on(t.genreId),
   ],
 );
+
+// Every game of the moment you've picked. The newest row is the current one.
+export const gameOfTheMoment = pgTable("game_of_the_moment", {
+  id: serial("id").primaryKey(),
+  gameId: integer("game_id")
+    .notNull()
+    .references(() => games.igdbId),
+  blurb: text("blurb"),
+  pickedAt: timestamp("picked_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
+// "What's caught our eye": your hand-picked list, shown in position order.
+export const caughtOurEye = pgTable("caught_our_eye", {
+  gameId: integer("game_id")
+    .primaryKey()
+    .references(() => games.igdbId),
+  position: integer("position").notNull(),
+});
